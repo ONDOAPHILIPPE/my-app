@@ -1,0 +1,32 @@
+{
+  // Suppress package.json schema warning
+  "json.schemas": [
+    {
+      "fileMatch": ["package.json"],
+      "url": ""
+    }
+  ],
+
+  // Disable CSS validation for Tailwind
+  "css.validate": false,
+  "scss.validate": false,
+
+  // Automatically format files on save
+  "editor.formatOnSave": true,
+
+  // Auto save files after a short delay
+  "files.autoSave": "afterDelay",
+  "files.autoSaveDelay": 500,
+
+  // Enable JS/TS validation for React
+  "javascript.validate.enable": true,
+  "typescript.validate.enable": true,
+
+  // Tailwind IntelliSense support for JS/TSX files
+  "tailwindCSS.includeLanguages": {
+    "javascript": "javascript",
+    "javascriptreact": "javascript",
+    "typescript": "typescript",
+    "typescriptreact": "typescript"
+  }
+}

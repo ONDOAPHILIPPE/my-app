@@ -1,0 +1,140 @@
+/* src/index.css */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --------------------------- */
+/* Base styles and custom vars */
+/* --------------------------- */
+@layer base {
+  :root {
+    /* Light mode colors */
+    --background: 250 100% 99%;
+    --foreground: 240 10% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 10%;
+    --primary: 262 83% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 280 100% 97%;
+    --secondary-foreground: 262 83% 58%;
+    --muted: 250 60% 96%;
+    --muted-foreground: 240 5% 45%;
+    --accent: 45 100% 51%;
+    --accent-foreground: 262 83% 58%;
+    --border: 250 40% 90%;
+    --input: 250 40% 90%;
+    --ring: 262 83% 58%;
+    --radius: 1rem;
+
+    --gradient-start: 262 83% 58%;
+    --gradient-middle: 280 100% 70%;
+    --gradient-end: 320 85% 65%;
+  }
+
+  .dark {
+    /* Dark mode colors */
+    --background: 240 10% 8%;
+    --foreground: 250 100% 98%;
+    --card: 240 8% 12%;
+    --card-foreground: 250 100% 98%;
+    --primary: 262 83% 65%;
+    --primary-foreground: 240 10% 8%;
+    --secondary: 240 6% 16%;
+    --secondary-foreground: 250 100% 98%;
+    --muted: 240 6% 16%;
+    --muted-foreground: 240 5% 65%;
+    --accent: 45 100% 60%;
+    --accent-foreground: 240 10% 8%;
+    --border: 240 6% 20%;
+    --input: 240 6% 20%;
+    --ring: 262 83% 65%;
+
+    --gradient-start: 262 83% 45%;
+    --gradient-middle: 280 100% 50%;
+    --gradient-end: 320 85% 50%;
+  }
+
+  /* Body styling */
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
+    -webkit-overflow-scrolling: touch;
+
+    /* Attractive radial gradient background */
+    background-image: radial-gradient(at 0% 0%, hsl(var(--gradient-start)/0.1) 0px, transparent 50%),
+                      radial-gradient(at 100% 0%, hsl(var(--gradient-middle)/0.08) 0px, transparent 50%),
+                      radial-gradient(at 100% 100%, hsl(var(--gradient-end)/0.1) 0px, transparent 50%),
+                      radial-gradient(at 0% 100%, hsl(var(--accent)/0.05) 0px, transparent 50%);
+    background-attachment: fixed;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* --------------------------- */
+/* Custom utilities             */
+/* --------------------------- */
+@layer utilities {
+  /* Safe area padding for mobile */
+  .safe-top { padding-top: env(safe-area-inset-top); }
+  .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+  .safe-left { padding-left: env(safe-area-inset-left); }
+  .safe-right { padding-right: env(safe-area-inset-right); }
+
+  /* No text selection */
+  .no-select {
+    -webkit-user-select: none;
+       -moz-user-select: none;
+        -ms-user-select: none;
+            user-select: none;
+  }
+
+  /* Smooth scrolling */
+  .smooth-scroll {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Gradient backgrounds */
+  .gradient-primary {
+    background: linear-gradient(135deg, hsl(var(--gradient-start)), hsl(var(--gradient-middle)));
+  }
+
+  .gradient-accent {
+    background: linear-gradient(135deg, hsl(var(--gradient-middle)), hsl(var(--gradient-end)));
+  }
+
+  .gradient-warm {
+    background: linear-gradient(135deg, hsl(var(--gradient-end)), hsl(var(--accent)));
+  }
+
+  /* Glass morphism effect */
+  .glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .dark .glass {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}
